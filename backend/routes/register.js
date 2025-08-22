@@ -55,7 +55,7 @@ router.post('/login', async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    // Buscar al usuario por su email
+    
     const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
 
     if (rows.length === 0) {
@@ -64,7 +64,7 @@ router.post('/login', async (req, res) => {
 
     const user = rows[0];
     
- // Verificar la contraseña
+
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
       return res.status(401).json({ error: 'Correo o contraseña incorrectos' });
