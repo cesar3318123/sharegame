@@ -279,6 +279,8 @@ async function fetchFriendsAndMyPosts(userId) {
 document.getElementById('btnlogout').addEventListener('click', () => {
   window.location.href = '/';
   localStorage.removeItem('accessToken');
+  localStorage.removeItem('username');
+  localStorage.removeItem('userId');
 })
 
 

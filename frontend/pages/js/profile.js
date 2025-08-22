@@ -86,9 +86,10 @@ const modal = document.getElementById("modal");
         });
 
         if (response.ok) {
-          alert("Post added successfully!");
+          alert("Publicación agregada exitosamente!");
           form.reset();
           modal.style.display = "none";
+          window.location.reload();
         } else {
           const errorMsg = await response.text();
           alert("Error: " + errorMsg);

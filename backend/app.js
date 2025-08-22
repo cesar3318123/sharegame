@@ -18,7 +18,7 @@ const app = express();
 
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutos
-    max: 10000, // máximo 100 peticiones por IP
+    max: 100, 
     standardHeaders: true,
     legacyHeaders: false,
 })
